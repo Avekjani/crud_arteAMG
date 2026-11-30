@@ -1,0 +1,17 @@
+<html lang="es">
+<head>
+
+    <title>Arte AMG</title>
+</head>
+<body>
+    <div class="container">
+        <h2>¿Estás seguro de que quieres eliminar este arte?
+            {{ arte.nombre }} {{ arte.descripcion }} {{ arte.autor }} {{ arte.fecha_creacion }}
+        </h2>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+        <a href="{% url 'arte_list' %}">Cancelar</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Arte AMG</title>
+    </head>
+    <body>
+        <div>
+            {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}">Cerrar sesión</a>
+            {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
+        <div class="container">
+
+            <h1>Lista de Artes</h1>
+            <form method="get">
+                <input type="text" name="q" placeholder="Buscar por nombre o autor" value="{{ request.GET.q }}">
+                <button type="submit">Buscar</button>
+            </form>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Obra</th>
+                        <th>Descripción</th>
+                        <th>Artista</th>
+                        <th>Fecha de creación</th>
+                        {% if user.is_authenticated %}
+                        <th colspan="2">Opciones</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for arte in artes %}
+                    <tr>
+                        <td>{{ arte.nombre }}</td>
+                        <td>{{ arte.descripcion }}</td>
+                        <td>{{ arte.autor }}</td>
+                        <td>{{ arte.fecha_creacion }}</td>
+                        {% if user.is_authenticated %}
+                            <td><a href="{% url 'delete_arte' arte.pk %}">Eliminar</a></td>
+                            <td><a href="{% url 'update_arte' arte.pk %}">Editar</a></td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if user.is_authenticated %}
+            <a href="{% url 'create_arte' %}">Agregar nuevo arte</a>
+            {% endif %}
+            <a href="{% url 'generar_pdf_arte' %}?q={{ request.GET.q }}">Generar PDF</a>
+        </div>
+    </body>
+</html>
