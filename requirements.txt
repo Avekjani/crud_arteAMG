@@ -4,3 +4,4 @@ reportlab==5.1.0
 gunicorn==23.00
 psycopg2-binary==2.9.13
 pillow==12.3.0
+whitenoise==6.12.0
