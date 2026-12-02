@@ -122,4 +122,6 @@ def register(request):
     return render(request, 'registration/register.html', {'form': form})
 def logout_view(request):
     logout(request)
-    return redirect('login')    
+    return redirect('login')  
+def index(request):
+    return render(request, 'arte/index.html')  
