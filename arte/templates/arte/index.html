@@ -5,8 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>My Galery: Tu sitio de Arte</title>
         {% load static %}
-        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-        <link rel="stylesheet" href="{% static 'css/boxicons.min.css' %}">
+        <link rel="stylesheet" href="{% static 'arte/styles.css' %}">
+        <link rel="stylesheet" href="{% static 'arte/boxicons.min.css' %}">
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
     </head>
@@ -41,21 +41,21 @@
                 <div data-aos="zoom-in-up" class="col-content">
                     <div class="row">
                         <div class="row-img">
-                            <img src="img/artm.jpeg" alt="Arte moderno">
+                            <img src="{% static 'img/artm.jpeg' %}" alt="Arte moderno">
                         </div>
                         <h4>Arte moderno</h4>
                     </div>
 
                     <div data-aos="zoom-in-left" class="row">
                         <div class="row-img">
-                            <img src="img/artv.jpeg" alt="Arte abstracto">
+                            <img src="{% static 'arte/img/artv.jpeg' %}  " alt="Arte abstracto">
                         </div>
                         <h4>Arte con mas demanda</h4>
                     </div>
 
                     <div data-aos="zoom-in-down" class="row">
                         <div class="row-img">
-                            <img src="{% static 'img/art4.jpeg' %}" alt="Arte clásico">
+                            <img src="{% static 'arte/img/art4.jpeg' %}" alt="Arte clásico">
                         </div>
                         <h4>Arte clásico</h4>
                     </div>
@@ -64,7 +64,7 @@
 
             <section class="aviso" id="about">
                 <div class="aviso-img">
-                    <img src="img/av.jpg" alt="Aviso importante">
+                    <img src="{% static 'arte/img/av.jpg' %}" alt="Aviso importante">
                 </div>
                 <div class="aviso-text">
                     <h5>¡Aviso importante!</h5>
