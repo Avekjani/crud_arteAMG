@@ -1,74 +1,159 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>My Galery: Tu sitio de Arte</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
-</head>
-<body>
-    <header>   
-
-        <a href="#" class="logo">Artes maniacas y bellakas</a>
-        <div class="menu">
-            <a href="#home">Inicio</a>
-            <a href="#about">Acerca de</a>
-            <a href="#gallery">Galería</a>
-            <a href="#" class="contacto">Contacto</a>
-        </div>
-   
-     </header>
-
-   <section class="hero">
-        <div class="hero-text">
-            <h5 >Encuentra tu arte </h5>
-            <h1>Bienvenido a nuestra galería de arte</h1>
-                <p> Donde la creatividad y la pasión se encuentran en cada obra. <br> Explora  colecciones, 
-                    descubre piezas únicas.
-            </p>
-            <a href="#"  class="btn">Compra tu arte</a>    
-            
-        </div>
-    </section>
-    <section class="columnas">
-        <div class="col-content">
-            <div class="row">
-                <div class="row-img">
-                    <img src="img/artm.jpeg" alt="Arte moderno">
-                </div>
-                 <h4>Arte moderno</h4>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Galery: Tu sitio de Arte</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+        <link rel="stylesheet" href="{% static 'css/boxicons.min.css' %}">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    </head>
+    <body>
+        <header>
+            <a href="#home" class="logo">Artes maniacas y bellakas</a>
+            <nav class="menu">
+                <a href="#home">Inicio</a>
+                <a href="#about">Acerca de</a>
+                <a href="#gallery">Galería</a>
+                <a href="#contacto" class="contacto">Contacto</a>
+            </nav>
+            <div class="menu2">
+                <button class="bx bx-menu" id="menu-icon" type="button" aria-label="Abrir menú" aria-expanded="false"></button>
             </div>
-           <div class="row">
-                <div class="row-img">
-                    <img src="img/artv.jpeg" alt="Arte abstracto">
-                </div>
-                <h4>Arte con mas demanda</h4>
-            </div>
-            <div class="row">
-                <div class="row-img">
-                    <img src="img/art4.jpeg" alt="Arte clásico">
-                </div>
-                <h4>Arte clásico</h4>
-            </div>
-        </div>
-    </section>
+        </header>
 
-<section class="aviso">
-    <div class="aviso-img">
-      <img src="img/av.jpg" alt="Aviso importante">  
-    </div>
-    <div class="aviso-text">
-        <h5>¡Aviso importante!</h5>
-        <h2>¡Atención a todos los amantes del arte!</h2>
-        <p>Estamos emocionados de anunciar que nuestra galería de arte está organizando una subasta con obras de artistas emergentes. Esta es una oportunidad única para adquirir piezas exclusivas y apoyar a talentos prometedores.
-        </p>
-        <a href="#" class="btn">Ver más</a>
-        </div>
-</section>
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-text" data-aos="fade-up">
+                    <h5 id="typed">Encuentra tu arte</h5>
+                    <h1>Bienvenido a nuestra galería de arte</h1>
+                    <p>
+                        Donde la creatividad y la pasión se encuentran en cada obra.<br>
+                        Explora colecciones, descubre piezas únicas.
+                    </p>
+                    <a href="#gallery" class="btn">Compra tu arte</a>
+                </div>
+            </section>
 
-</body>
-<script src="{% static 'js/script.js' %}">   </script>
+            <section class="columnas" id="gallery">
+                <div data-aos="zoom-in-up" class="col-content">
+                    <div class="row">
+                        <div class="row-img">
+                            <img src="img/artm.jpeg" alt="Arte moderno">
+                        </div>
+                        <h4>Arte moderno</h4>
+                    </div>
+
+                    <div data-aos="zoom-in-left" class="row">
+                        <div class="row-img">
+                            <img src="img/artv.jpeg" alt="Arte abstracto">
+                        </div>
+                        <h4>Arte con mas demanda</h4>
+                    </div>
+
+                    <div data-aos="zoom-in-down" class="row">
+                        <div class="row-img">
+                            <img src="{% static 'img/art4.jpeg' %}" alt="Arte clásico">
+                        </div>
+                        <h4>Arte clásico</h4>
+                    </div>
+                </div>
+            </section>
+
+            <section class="aviso" id="about">
+                <div class="aviso-img">
+                    <img src="img/av.jpg" alt="Aviso importante">
+                </div>
+                <div class="aviso-text">
+                    <h5>¡Aviso importante!</h5>
+                    <h2>¡Atención a todos los amantes del arte!</h2>
+                    <p>
+                        Estamos emocionados de anunciar que nuestra galería de arte está organizando una subasta con obras de artistas emergentes. Esta es una oportunidad única para adquirir piezas exclusivas y apoyar a talentos prometedores.
+                    </p>
+                    <a href="#contacto" class="btn">Ver más</a>
+                </div>
+            </section>
+
+            <section class="contacto-seccion" id="contacto">
+                <h2>Contáctanos</h2>
+                <p>¿Te interesa alguna obra o quieres más información? Escríbenos.</p>
+
+                <form id="form-contacto" class="form-contacto">
+                    <div class="form-grupo">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="email">Correo Electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Enviar</button>
+                    <p id="mensaje-alerta" style="margin-top: 15px; font-weight: bold;"></p>
+                </form>
+            </section>
+
+            <section>
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <article class="categoria-arte">
+                                <img class="cat-arte-imagen" src="img/artm.jpeg" alt="Arte moderno">
+                                <div class="categoria-arte-content">
+                                    <h3>Arte moderno</h3>
+                                    <p>Explora colecciones contemporáneas y descubre piezas únicas de artistas actuales.</p>
+                                    <a href="#gallery" class="categoria-arte-link">Explorar colección</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <article class="categoria-arte">
+                                <img class="cat-arte-imagen" src="img/artv.jpeg" alt="Arte con más demanda">
+                                <div class="categoria-arte-content">
+                                    <h3>Arte con más demanda</h3>
+                                    <p>Obras destacadas y favoritas del público listas para formar parte de tu espacio.</p>
+                                    <a href="#gallery" class="categoria-arte-link">Ver obras</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <article class="categoria-arte">
+                                <img class="cat-arte-imagen" src="img/art4.jpeg" alt="Arte clásico">
+                                <div class="categoria-arte-content">
+                                    <h3>Arte clásico</h3>
+                                    <p>Piezas inspiradas en la tradición artística y la subasta de talentos emergentes.</p>
+                                    <a href="#about" class="categoria-arte-link">Conocer más</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-scrollbar"></div>
+                </div>
+            </section>
+        </main>
+
+        <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="{% static 'js/script.js' %}"></script>
+        <script>
+            AOS.init();
+        </script>
+    </body>
 </html>
-
-
 
