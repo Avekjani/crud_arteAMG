@@ -7,10 +7,10 @@ if (header) {
 }
 
 const imagenes = [
-    'img/artm.jpeg',
-    'img/artv.jpeg',
-    'img/art4.jpeg',
-    'img/av.jpg'
+    STATIC_URL + 'img/artm.jpeg',
+    STATIC_URL + 'img/artv.jpeg',
+    STATIC_URL + 'img/art4.jpeg',
+    STATIC_URL + 'img/av.jpg'
 ];
 
 const heroSection = document.querySelector('.hero');
