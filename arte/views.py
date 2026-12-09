@@ -10,7 +10,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate, logout
 from django.db.models import Q
 
+from django.shortcuts import render
 
+def index(request):
+    return render(request, 'arte/index.html')  # ajusta la ruta de tu template
 # Create your views here.
 @login_required
 def create_arte(request):
