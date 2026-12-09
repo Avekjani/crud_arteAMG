@@ -17,10 +17,7 @@
                 <a href="{% url 'index' %}">Inicio</a>
                 <a href="#about">Acerca de</a>
                 <a href="#gallery">Galería</a>
-                <a href="{% url 'arte_list' %}">Pinturas</a>
-                <a href="{% url 'generar_pdf_arte' %}">PDF</a>
                 {% if user.is_authenticated %}
-                    <a href="{% url 'create_arte' %}">Agregar</a>
                     <a href="{% url 'logout' %}">Salir</a>
                 {% else %}
                     <a href="{% url 'login' %}">Entrar</a>
@@ -32,7 +29,6 @@
                 <button class="bx bx-menu" id="menu-icon" type="button" aria-label="Abrir menú" aria-expanded="false"></button>
             </div>
         </header>
-
         <main>
             <section class="hero" id="home">
                 <div class="hero-text" data-aos="fade-up">
@@ -47,15 +43,16 @@
                 </div>
             </section>
 
-            <section class="columnas" id="gallery">
+<section class="columnas" id="gallery">
                 <div data-aos="zoom-in-up" class="col-content">
                     <div class="row">
-                        <div class="row-img">
-                            <img src="{% static 'arte/img/artm.jpeg' %}" alt="Arte moderno">
-                        </div>
-                        <h4>Arte moderno</h4>
+                        <a href="{% url 'arte_list' %}" style="text-decoration: none; color: inherit; display: block;">
+                            <div class="row-img">
+                                <img src="{% static 'arte/img/artm.jpeg' %}" alt="Arte moderno">
+                            </div>
+                            <h4>Arte moderno</h4>
+                        </a>
                     </div>
-
                     <div data-aos="zoom-in-left" class="row">
                         <div class="row-img">
                             <!-- CORREGIDO: Se quitaron espacios sobrantes dentro de la ruta de imagen -->

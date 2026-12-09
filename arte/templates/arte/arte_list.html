@@ -1,58 +1,81 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Arte AMG</title>
-    </head>
-    <body>
-        <div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Artes - My Galery</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'arte/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'arte/boxicons.min.css' %}">
+</head>
+<body>
+    <header class="sticky" style="background: #2e2a4f;">
+        <a href="{% url 'index' %}" class="logo">Artes maniacas y bellakas</a>
+        <nav class="menu">
             <a href="{% url 'index' %}">Inicio</a>
             {% if user.is_authenticated %}
-            <a href="{% url 'logout' %}">Cerrar sesión</a>
+                <a href="{% url 'logout' %}">Cerrar sesión</a>
             {% else %}
-            <a href="{% url 'login' %}">Iniciar sesión</a>
-            <a href="{% url 'register' %}">Registrarse</a>
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                <a href="{% url 'register' %}">Registrarse</a>
             {% endif %}
-        </div>
-        <div class="container">
+        </nav>
+    </header>
 
-            <h1>Lista de Artes</h1>
-            <form method="get">
+    <section class="contacto-seccion" style="padding-top: 130px; min-height: 100vh;">
+        <h2>Lista de Artes</h2>
+        <p>Explora, busca o administra las obras de la galería.</p>
+
+        <div class="form-contacto" style="max-width: 1000px;">
+            <form method="get" class="form-grupo" style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <input type="text" name="q" placeholder="Buscar por nombre o autor" value="{{ request.GET.q }}">
-                <button type="submit">Buscar</button>
+                <button type="submit" class="btn">Buscar</button>
+                {% if request.GET.q %}
+                    <a href="{% url 'arte_list' %}" class="btn">Limpiar</a>
+                {% endif %}
             </form>
-            <table border="1">
+
+            <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'create_arte' %}" class="btn">Agregar nuevo arte</a>
+                {% endif %}
+                <a href="{% url 'generar_pdf_arte' %}{% if request.GET.q %}?q={{ request.GET.q|urlencode }}{% endif %}" class="btn">
+                    Generar PDF
+                </a>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr>
-                        <th>Obra</th>
-                        <th>Descripción</th>
-                        <th>Artista</th>
-                        <th>Fecha de creación</th>
+                    <tr style="background: #6f68bd; color: #fff;">
+                        <th style="padding: 12px;">Obra</th>
+                        <th style="padding: 12px;">Descripción</th>
+                        <th style="padding: 12px;">Artista</th>
+                        <th style="padding: 12px;">Fecha de creación</th>
                         {% if user.is_authenticated %}
-                        <th colspan="2">Opciones</th>
+                            <th colspan="2" style="padding: 12px;">Opciones</th>
                         {% endif %}
                     </tr>
                 </thead>
                 <tbody>
                     {% for arte in artes %}
-                    <tr>
-                        <td>{{ arte.nombre }}</td>
-                        <td>{{ arte.descripcion }}</td>
-                        <td>{{ arte.autor }}</td>
-                        <td>{{ arte.fecha_creacion }}</td>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 12px;">{{ arte.nombre }}</td>
+                        <td style="padding: 12px;">{{ arte.descripcion }}</td>
+                        <td style="padding: 12px;">{{ arte.autor }}</td>
+                        <td style="padding: 12px;">{{ arte.fecha_creacion }}</td>
                         {% if user.is_authenticated %}
-                            <td><a href="{% url 'delete_arte' arte.pk %}">Eliminar</a></td>
-                            <td><a href="{% url 'update_arte' arte.pk %}">Editar</a></td>
+                            <td style="padding: 12px;"><a href="{% url 'update_arte' arte.pk %}" class="categoria-arte-link">Editar</a></td>
+                            <td style="padding: 12px;"><a href="{% url 'delete_arte' arte.pk %}" class="categoria-arte-link">Eliminar</a></td>
                         {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="padding: 15px;">No hay obras registradas.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
-            {% if user.is_authenticated %}
-            <a href="{% url 'create_arte' %}">Agregar nuevo arte</a>
-            {% endif %}
-            <a href="{% url 'generar_pdf_arte' %}?q={{ request.GET.q }}">Generar PDF</a>
         </div>
-    </body>
+    </section>
+</body>
 </html>
