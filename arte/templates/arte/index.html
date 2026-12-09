@@ -12,11 +12,23 @@
     </head>
     <body>
         <header>
-            <a href="#home" class="logo">Artes maniacas y bellakas</a>
+            <!-- NUEVO: Enlace del logo hacia la vista principal index -->
+            <a href="{% url 'index' %}" class="logo">Artes maniacas y bellakas</a>
             <nav class="menu">
-                <a href="#home">Inicio</a>
+                <!-- NUEVO: Enlaces a index, lista de pinturas y PDF -->
+                <a href="{% url 'index' %}">Inicio</a>
                 <a href="#about">Acerca de</a>
                 <a href="#gallery">Galería</a>
+                <a href="{% url 'arte_list' %}">Pinturas</a>
+                <a href="{% url 'generar_pdf_arte' %}">PDF</a>
+                <!-- NUEVO: Opciones dinámicas según si el usuario inició sesión -->
+                {% if user.is_authenticated %}
+                    <a href="{% url 'create_arte' %}">Agregar</a>
+                    <a href="{% url 'logout' %}">Salir</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Entrar</a>
+                    <a href="{% url 'register' %}">Registro</a>
+                {% endif %}
                 <a href="#contacto" class="contacto">Contacto</a>
             </nav>
             <div class="menu2">
@@ -33,7 +45,8 @@
                         Donde la creatividad y la pasión se encuentran en cada obra.<br>
                         Explora colecciones, descubre piezas únicas.
                     </p>
-                    <a href="#gallery" class="btn">Compra tu arte</a>
+                    <!-- NUEVO: Lleva directo a la lista completa de pinturas -->
+                    <a href="{% url 'arte_list' %}" class="btn">Compra tu arte</a>
                 </div>
             </section>
 
@@ -48,7 +61,8 @@
 
                     <div data-aos="zoom-in-left" class="row">
                         <div class="row-img">
-                            <img src="{% static 'arte/img/artv.jpeg' %}  " alt="Arte abstracto">
+                            <!-- CORREGIDO: Se quitaron espacios sobrantes dentro de la ruta de imagen -->
+                            <img src="{% static 'arte/img/artv.jpeg' %}" alt="Arte abstracto">
                         </div>
                         <h4>Arte con mas demanda</h4>
                     </div>
@@ -110,7 +124,8 @@
                                 <div class="categoria-arte-content">
                                     <h3>Arte moderno</h3>
                                     <p>Explora colecciones contemporáneas y descubre piezas únicas de artistas actuales.</p>
-                                    <a href="#gallery" class="categoria-arte-link">Explorar colección</a>
+                                    <!-- NUEVO: Enlace a la lista de pinturas -->
+                                    <a href="{% url 'arte_list' %}" class="categoria-arte-link">Explorar colección</a>
                                 </div>
                             </article>
                         </div>
@@ -121,7 +136,8 @@
                                 <div class="categoria-arte-content">
                                     <h3>Arte con más demanda</h3>
                                     <p>Obras destacadas y favoritas del público listas para formar parte de tu espacio.</p>
-                                    <a href="#gallery" class="categoria-arte-link">Ver obras</a>
+                                    <!-- NUEVO: Enlace a la lista de pinturas -->
+                                    <a href="{% url 'arte_list' %}" class="categoria-arte-link">Ver obras</a>
                                 </div>
                             </article>
                         </div>
@@ -153,10 +169,10 @@
         <script>
             const STATIC_URL = "{% static 'arte/' %}";
         </script>
-        <script src="{% static '/arte/js/script.js' %}"></script>
+        <!-- CORREGIDO: Ruta estática limpia sin barra inicial extra -->
+        <script src="{% static 'arte/js/script.js' %}"></script>
         <script>
             AOS.init();
         </script>
     </body>
 </html>
-

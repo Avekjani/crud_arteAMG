@@ -7,10 +7,14 @@
     </head>
     <body>
         <div>
+            <!-- NUEVO: Enlace para regresar al inicio -->
+            <a href="{% url 'index' %}">Inicio</a>
             {% if user.is_authenticated %}
             <a href="{% url 'logout' %}">Cerrar sesión</a>
             {% else %}
             <a href="{% url 'login' %}">Iniciar sesión</a>
+            <!-- NUEVO: Enlace a registro para usuarios no autenticados -->
+            <a href="{% url 'register' %}">Registrarse</a>
             {% endif %}
         </div>
         <div class="container">
@@ -19,6 +23,10 @@
             <form method="get">
                 <input type="text" name="q" placeholder="Buscar por nombre o autor" value="{{ request.GET.q }}">
                 <button type="submit">Buscar</button>
+                <!-- NUEVO: Botón para limpiar la búsqueda si hay un filtro activo -->
+                {% if request.GET.q %}
+                <a href="{% url 'arte_list' %}">Limpiar</a>
+                {% endif %}
             </form>
             <table border="1">
                 <thead>
@@ -44,13 +52,19 @@
                             <td><a href="{% url 'update_arte' arte.pk %}">Editar</a></td>
                         {% endif %}
                     </tr>
+                    <!-- NUEVO: Fila por si no hay obras registradas o coincidentes -->
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No hay obras registradas.</td>
+                    </tr>
                     {% endfor %}
                 </tbody>
             </table>
             {% if user.is_authenticated %}
             <a href="{% url 'create_arte' %}">Agregar nuevo arte</a>
             {% endif %}
-            <a href="{% url 'generar_pdf_arte' %}?q={{ request.GET.q }}">Generar PDF</a>
+            <!-- CORREGIDO: Evita enviar ?q=None cuando no hay búsqueda -->
+            <a href="{% url 'generar_pdf_arte' %}{% if request.GET.q %}?q={{ request.GET.q|urlencode }}{% endif %}">Generar PDF</a>
         </div>
     </body>
 </html>
