@@ -1,9 +1,8 @@
-<h2>Iniciar sesiom</h2>
+
+<h2>Iniciar sesión</h2>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Iniciar sesión</button>
 </form>
-   <a href="{% url 'arte_list' %}">Ir al inicio </a>
-    
-    
+<a href="{% url 'index' %}">Ir al inicio</a>

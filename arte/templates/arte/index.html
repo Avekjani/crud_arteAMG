@@ -12,16 +12,13 @@
     </head>
     <body>
         <header>
-            <!-- NUEVO: Enlace del logo hacia la vista principal index -->
             <a href="{% url 'index' %}" class="logo">Artes maniacas y bellakas</a>
             <nav class="menu">
-                <!-- NUEVO: Enlaces a index, lista de pinturas y PDF -->
                 <a href="{% url 'index' %}">Inicio</a>
                 <a href="#about">Acerca de</a>
                 <a href="#gallery">Galería</a>
                 <a href="{% url 'arte_list' %}">Pinturas</a>
                 <a href="{% url 'generar_pdf_arte' %}">PDF</a>
-                <!-- NUEVO: Opciones dinámicas según si el usuario inició sesión -->
                 {% if user.is_authenticated %}
                     <a href="{% url 'create_arte' %}">Agregar</a>
                     <a href="{% url 'logout' %}">Salir</a>

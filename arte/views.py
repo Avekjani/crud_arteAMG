@@ -118,3 +118,18 @@ def generar_pdf_arte(request):
         pdf.drawString(posiciones_x[3], y, descripcion)
 
         y -= 20
+        def register(request):
+            if request.method == 'POST':
+             form = RegistroForm(request.POST)
+             if form.is_valid():
+                 user = form.save()
+            login(request, user)
+            return redirect('arte_list')
+    else:
+        form = RegistroForm()
+    return render(request, 'registration/register.html', {'form': form})
+
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
